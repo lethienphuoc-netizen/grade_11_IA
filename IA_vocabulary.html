@@ -97,8 +97,8 @@
 </div>
 
 <script>
-    // Global variables provided by the environment
-    const apiKey = "";
+    // The environment will handle the API key for you.
+    const apiKey = "AIzaSyANRXeRx3b5dN59tgK7u1HebCjl75mh2QU";
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${apiKey}`;
 
     const words = [
@@ -192,7 +192,8 @@
                 });
                 
                 if (!response.ok) {
-                    throw new Error(`API response was not ok: ${response.statusText}`);
+                    console.error('API Error Response:', response);
+                    throw new Error(`API response was not ok. Status: ${response.status}, Text: ${response.statusText}`);
                 }
 
                 const result = await response.json();
